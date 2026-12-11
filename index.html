@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Punto y Aparte | Moda Urbana &amp; Lujo</title>
+  <link rel="stylesheet" href="tienda.css">
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR -->
+  <div class="top-banner">
+    ENVÍOS GRATIS A TODO EL PAÍS EN COMPRAS SUPERIORES A $250.000 • NUEVA COLECCIÓN 2026
+  </div>
+
+  <!-- CABECERA PRINCIPAL -->
+  <header class="main-header">
+    <div class="header-top">
+      <a href="#" class="logo" onclick="resetAllFilters()">
+        PUNTO <span class="logo-dot">Y</span> <span class="logo-accent">APARTE</span>
+      </a>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Buscar por producto, marca o #ID (ej. #0045)...">
+        <button id="clearSearchBtn" title="Limpiar búsqueda">✕</button>
+      </div>
+
+      <div class="header-actions">
+        <select id="brandSelect" class="brand-select" aria-label="Filtrar por marca">
+          <option value="ALL">Todas las Marcas</option>
+          <option value="Louis Vuitton">Louis Vuitton</option>
+          <option value="Gucci">Gucci</option>
+          <option value="Adidas">Adidas</option>
+          <option value="Nike">Nike</option>
+          <option value="Nova Men">Nova Men</option>
+          <option value="Balenciaga">Balenciaga</option>
+          <option value="Zara">Zara</option>
+          <option value="Puma">Puma</option>
+        </select>
+
+        <button class="cart-btn" id="openCartBtn">
+          🛒 Carrito <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- NAVEGACIÓN DE CATEGORÍAS -->
+    <nav class="category-nav" id="categoryNav">
+      <button class="cat-btn active" data-category="ALL">Todos (2,000)</button>
+      <button class="cat-btn" data-category="Pantalones">Pantalones</button>
+      <button class="cat-btn" data-category="Camisetas">Camisetas</button>
+      <button class="cat-btn" data-category="Buzos">Buzos</button>
+      <button class="cat-btn" data-category="Tenis">Tenis</button>
+    </nav>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <div class="main-container">
+    <!-- BARRA LATERAL DE FILTROS -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Filtros</h2>
+        <button class="reset-btn" onclick="resetAllFilters()">Limpiar todo</button>
+      </div>
+
+      <!-- FILTRO POR MARCA -->
+      <div class="filter-group">
+        <h3>Marcas</h3>
+        <div class="brand-pills" id="brandPills">
+          <button class="pill-btn active" data-brand="ALL">Todas</button>
+          <button class="pill-btn" data-brand="Louis Vuitton">Louis Vuitton</button>
+          <button class="pill-btn" data-brand="Gucci">Gucci</button>
+          <button class="pill-btn" data-brand="Adidas">Adidas</button>
+          <button class="pill-btn" data-brand="Nike">Nike</button>
+          <button class="pill-btn" data-brand="Nova Men">Nova Men</button>
+          <button class="pill-btn" data-brand="Balenciaga">Balenciaga</button>
+          <button class="pill-btn" data-brand="Zara">Zara</button>
+          <button class="pill-btn" data-brand="Puma">Puma</button>
+        </div>
+      </div>
+
+      <!-- FILTRO POR COLORES -->
+      <div class="filter-group">
+        <h3>Colores</h3>
+        <div class="color-swatches" id="colorSwatches">
+          <button class="swatch active" data-color="ALL" title="Todos los colores">ALL</button>
+          <button class="swatch" data-color="Rosado" style="background:#FF007F;" title="Rosado"></button>
+          <button class="swatch" data-color="Verde" style="background:#00C853;" title="Verde"></button>
+          <button class="swatch" data-color="Azul" style="background:#0044FF;" title="Azul"></button>
+          <button class="swatch" data-color="Negro" style="background:#111827;" title="Negro"></button>
+          <button class="swatch" data-color="Blanco" style="background:#FFFFFF; border: 2px solid #CBD5E1;" title="Blanco"></button>
+          <button class="swatch" data-color="Amarillo" style="background:#FFD600;" title="Amarillo"></button>
+          <button class="swatch" data-color="Rojo" style="background:#FF1744;" title="Rojo"></button>
+        </div>
+      </div>
+
+      <!-- FILTRO POR TALLAS -->
+      <div class="filter-group">
+        <h3>Tallas Ropa</h3>
+        <div class="size-grid" id="clothingSizes">
+          <button class="size-btn" data-size="XS">XS</button>
+          <button class="size-btn" data-size="S">S</button>
+          <button class="size-btn" data-size="M">M</button>
+          <button class="size-btn" data-size="L">L</button>
+          <button class="size-btn" data-size="XL">XL</button>
+          <button class="size-btn" data-size="XXL">XXL</button>
+        </div>
+
+        <h3 style="margin-top: 14px;">Tallas Tenis</h3>
+        <div class="size-grid" id="shoeSizes">
+          <button class="size-btn" data-size="38">38</button>
+          <button class="size-btn" data-size="39">39</button>
+          <button class="size-btn" data-size="40">40</button>
+          <button class="size-btn" data-size="41">41</button>
+          <button class="size-btn" data-size="42">42</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ÁREA DE CATÁLOGO -->
+    <main class="catalog-area">
+      <div class="catalog-toolbar">
+        <div class="results-info">
+          Mostrando <strong id="showingCount">0</strong> de <strong id="totalFilteredCount">2,000</strong> productos
+        </div>
+
+        <div class="toolbar-controls">
+          <label>
+            Por página:
+            <select id="perPageSelect">
+              <option value="24" selected>24</option>
+              <option value="40">40</option>
+              <option value="60">60</option>
+              <option value="100">100</option>
+            </select>
+          </label>
+
+          <label>
+            Ordenar:
+            <select id="sortSelect">
+              <option value="id-asc">Más recientes (#0001 - #2000)</option>
+              <option value="price-asc">Precio: Menor a Mayor</option>
+              <option value="price-desc">Precio: Mayor a Menor</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <!-- GRILLA DE 2,000 PRODUCTOS -->
+      <section class="products-grid" id="productsGrid"></section>
+
+      <!-- PAGINACIÓN -->
+      <div class="pagination-bar" id="paginationBar"></div>
+    </main>
+  </div>
+
+  <!-- MODAL / DRAWER DEL CARRITO -->
+  <div class="cart-overlay" id="cartOverlay">
+    <div class="cart-drawer">
+      <div class="cart-header">
+        <h2>Tu Carrito (<span id="drawerCartCount">0</span>)</h2>
+        <button id="closeCartBtn">✕</button>
+      </div>
+      <div class="cart-items" id="cartItemsContainer"></div>
+      <div class="cart-footer">
+        <div class="cart-total">
+          <span>Total:</span>
+          <strong id="cartTotalAmount">$0</strong>
+        </div>
+        <button class="checkout-btn" onclick="openCheckoutModal()">Finalizar Compra</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL FORMULARIO DE DATOS PARA ENVÍO -->
+  <div class="checkout-overlay" id="checkoutOverlay">
+    <div class="checkout-modal">
+      <div class="checkout-header">
+        <h2>Datos de Envío y Pago</h2>
+        <button type="button" onclick="closeCheckoutModal()">✕</button>
+      </div>
+
+      <form id="checkoutForm" onsubmit="sendOrderToWhatsApp(event)">
+        <div class="form-group">
+          <label for="custName">Nombre completo *</label>
+          <input type="text" id="custName" required placeholder="Ej. Juan Pérez Gómez">
+        </div>
+
+        <div class="form-group">
+          <label for="custDoc">Documento de ID (Cédula / TI / CE) *</label>
+          <input type="text" id="custDoc" required placeholder="Ej. 1020304050">
+        </div>
+
+        <div class="form-group">
+          <label for="custPhone">Número de celular *</label>
+          <input type="tel" id="custPhone" required placeholder="Ej. 3001234567">
+        </div>
+
+        <div class="form-group">
+          <label for="custAddress">Dirección completa y ciudad *</label>
+          <input type="text" id="custAddress" required placeholder="Ej. Calle 45 # 12-34, Apto 201 - Bogotá">
+        </div>
+
+        <div class="form-group">
+          <label for="custPayment">Medio de pago *</label>
+          <select id="custPayment" required>
+            <option value="">Selecciona un medio de pago...</option>
+            <option value="Nequi">Nequi</option>
+            <option value="Daviplata">Daviplata</option>
+            <option value="Transferencia Bancolombia">Transferencia Bancolombia</option>
+            <option value="Pago Contraentrega">Pago Contraentrega</option>
+            <option value="Tarjeta Débito / Crédito">Tarjeta Débito / Crédito</option>
+          </select>
+        </div>
+
+        <button type="submit" class="whatsapp-submit-btn">
+          📲 Enviar Pedido por WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 0. NÚMERO DE WHATSAPP DE TU TIENDA (Código de país + número, sin "+")
+    // =========================================================================
+    const WHATSAPP_NUMBER = '573104487272';
+
+    // =========================================================================
+    // 1. CONFIGURACIÓN Y GENERACIÓN DE LOS 2,000 PRODUCTOS
+    // =========================================================================
+    const CATEGORIES = ['Pantalones', 'Camisetas', 'Buzos', 'Tenis'];
+    const BRANDS = ['Louis Vuitton', 'Gucci', 'Adidas', 'Nike', 'Nova Men', 'Balenciaga', 'Zara', 'Puma'];
+    const COLORS = [
+      { name: 'Rosado', hex: '#FF007F' },
+      { name: 'Verde', hex: '#00C853' },
+      { name: 'Azul', hex: '#0044FF' },
+      { name: 'Negro', hex: '#111827' },
+      { name: 'Blanco', hex: '#FFFFFF' },
+      { name: 'Amarillo', hex: '#FFD600' },
+      { name: 'Rojo', hex: '#FF1744' }
+    ];
+    const CLOTHING_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+    const SHOE_SIZES = ['38', '39', '40', '41', '42'];
+
+    const STYLES_BY_CAT = {
+      'Pantalones': ['Cargo Street', 'Jean Slim Fit', 'Jogger Urbano', 'Baggy Oversize', 'Sastre Moderno'],
+      'Camisetas': ['Oversize Heavy', 'Básica Premium', 'Estampada Neon', 'Boxy Fit', 'Polo Urbano'],
+      'Buzos': ['Hoodie Capota', 'Crewneck Fleece', 'Zip-Up Tech', 'Sweater Tejido', 'Buzo Gráfico'],
+      'Tenis': ['Runner Pro', 'High-Top Retro', 'Chunky Sole', 'Court Classic', 'Slip-On Street']
+    };
+
+    const ALL_PRODUCTS = Array.from({ length: 2000 }, (_, index) => {
+      const id = index + 1;
+      const paddedId = String(id).padStart(4, '0');
+      const category = CATEGORIES[index % CATEGORIES.length];
+      const brand = BRANDS[(index * 3 + Math.floor(index / 4)) % BRANDS.length];
+      const color = COLORS[(index * 5 + Math.floor(index / 7)) % COLORS.length];
+      const styleList = STYLES_BY_CAT[category];
+      const style = styleList[index % styleList.length];
+
+      const isLuxury = ['Louis Vuitton', 'Gucci', 'Balenciaga'].includes(brand);
+      const basePrice = isLuxury
+        ? 1200000 + ((index * 37000) % 2800000)
+        : 95000 + ((index * 19000) % 450000);
+
+      const pool = category === 'Tenis' ? SHOE_SIZES : CLOTHING_SIZES;
+      const availableSizes = pool.filter((_, sIdx) => (index + sIdx) % 2 === 0 || sIdx === 2);
+
+      return {
+        id,
+        sku: `PA-${paddedId}`,
+        name: `${category.slice(0, -1)} ${style} ${brand}`,
+        category,
+        brand,
+        colorName: color.name,
+        colorHex: color.hex,
+        sizes: availableSizes,
+        price: basePrice,
+        // AQUÍ PUEDES ASIGNAR TUS RUTAS DE IMAGEN REALES (ej: `imagenes/prod-${paddedId}.jpg`)
+        imageUrl: ''
+      };
+    });
+
+    // =========================================================================
+    // 2. ESTADO DE FILTROS Y CARRITO
+    // =========================================================================
+    let state = {
+      category: 'ALL',
+      brand: 'ALL',
+      color: 'ALL',
+      size: 'ALL',
+      search: '',
+      sort: 'id-asc',
+      page: 1,
+      perPage: 24
+    };
+
+    let cart = [];
+
+    // =========================================================================
+    // 3. RENDERIZADO Y FILTRADO
+    // =========================================================================
+    function formatCOP(value) {
+      return '$' + value.toLocaleString('es-CO');
+    }
+
+    function getFilteredProducts() {
+      let filtered = ALL_PRODUCTS.filter(p => {
+        if (state.category !== 'ALL' && p.category !== state.category) return false;
+        if (state.brand !== 'ALL' && p.brand !== state.brand) return false;
+        if (state.color !== 'ALL' && p.colorName !== state.color) return false;
+        if (state.size !== 'ALL' && !p.sizes.includes(state.size)) return false;
+        if (state.search.trim() !== '') {
+          const q = state.search.toLowerCase().trim();
+          const matchText = `${p.name} ${p.brand} ${p.sku} #${String(p.id).padStart(4, '0')} ${p.colorName}`.toLowerCase();
+          if (!matchText.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (state.sort === 'price-asc') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (state.sort === 'price-desc') {
+        filtered.sort((a, b) => b.price - a.price);
+      } else {
+        filtered.sort((a, b) => a.id - b.id);
+      }
+
+      return filtered;
+    }
+
+    function renderCatalog() {
+      const filtered = getFilteredProducts();
+      const total = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(total / state.perPage));
+      if (state.page > totalPages) state.page = 1;
+
+      const start = (state.page - 1) * state.perPage;
+      const end = start + state.perPage;
+      const pageItems = filtered.slice(start, end);
+
+      document.getElementById('showingCount').textContent = pageItems.length;
+      document.getElementById('totalFilteredCount').textContent = total.toLocaleString('es-CO');
+
+      const grid = document.getElementById('productsGrid');
+      if (pageItems.length === 0) {
+        grid.innerHTML = `<div class="empty-state">No se encontraron productos con estos filtros. <button onclick="resetAllFilters()">Restablecer filtros</button></div>`;
+        document.getElementById('paginationBar').innerHTML = '';
+        return;
+      }
+
+      grid.innerHTML = pageItems.map(p => `
+        <article class="product-card">
+          <div class="card-badges">
+            <span class="badge-brand">${p.brand}</span>
+            <span class="badge-id">#${String(p.id).padStart(4, '0')}</span>
+          </div>
+
+          <!-- ===============================================================
+               ESPACIO RESERVADO PARA TU IMAGEN DE PRODUCTO (${p.sku})
+               Reemplaza el contenido de .image-slot con:
+               <img src="ruta/tu-imagen-${String(p.id).padStart(4, '0')}.jpg" alt="${p.name}">
+               =============================================================== -->
+          <div class="image-slot" style="--accent-color: ${p.colorHex};">
+            ${p.imageUrl
+              ? `<img src="${p.imageUrl}" alt="${p.name}">`
+              : `<div class="image-placeholder">
+                  <span class="placeholder-icon">📷</span>
+                  <strong>ESPACIO PARA IMAGEN</strong>
+                  <small>${p.sku} • ${p.category}</small>
+                </div>`
+            }
+          </div>
+
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="cat-tag">${p.category}</span>
+              <span class="color-tag">
+                <i style="background:${p.colorHex};"></i> ${p.colorName}
+              </span>
+            </div>
+
+            <h3 class="product-title">${p.name}</h3>
+
+            <div class="product-sizes" data-product-id="${p.id}">
+              ${p.sizes.map((s, idx) => `
+                <button type="button"
+                  class="size-chip ${idx === 0 ? 'selected' : ''}"
+                  onclick="selectCardSize(this)">
+                  ${s}
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="card-footer">
+              <span class="product-price">${formatCOP(p.price)}</span>
+              <button class="add-cart-btn" onclick="addToCart(${p.id})">+ Agregar</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      renderPagination(totalPages);
+    }
+
+    function renderPagination(totalPages) {
+      const bar = document.getElementById('paginationBar');
+      if (totalPages <= 1) {
+        bar.innerHTML = '';
+        return;
+      }
+
+      let html = `<button class="page-btn" ${state.page === 1 ? 'disabled' : ''} onclick="goToPage(${state.page - 1})">← Anterior</button>`;
+
+      const maxVisible = 5;
+      let startPage = Math.max(1, state.page - 2);
+      let endPage = Math.min(totalPages, startPage + maxVisible - 1);
+      if (endPage - startPage < maxVisible - 1) {
+        startPage = Math.max(1, endPage - maxVisible + 1);
+      }
+
+      if (startPage > 1) {
+        html += `<button class="page-btn" onclick="goToPage(1)">1</button>`;
+        if (startPage > 2) html += `<span class="page-dots">...</span>`;
+      }
+
+      for (let i = startPage; i <= endPage; i++) {
+        html += `<button class="page-btn ${i === state.page ? 'active' : ''}" onclick="goToPage(${i})">${i}</button>`;
+      }
+
+      if (endPage < totalPages) {
+        if (endPage < totalPages - 1) html += `<span class="page-dots">...</span>`;
+        html += `<button class="page-btn" onclick="goToPage(${totalPages})">${totalPages}</button>`;
+      }
+
+      html += `<button class="page-btn" ${state.page === totalPages ? 'disabled' : ''} onclick="goToPage(${state.page + 1})">Siguiente →</button>`;
+      bar.innerHTML = html;
+    }
+
+    function goToPage(page) {
+      state.page = page;
+      renderCatalog();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 4. EVENTOS DE INTERFAZ, TALLAS, CARRITO Y CHECKOUT WHATSAPP
+    // =========================================================================
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.category = btn.dataset.category;
+        state.page = 1;
+        renderCatalog();
+      });
+    });
+
+    function syncBrandUI(brand) {
+      state.brand = brand;
+      document.getElementById('brandSelect').value = brand;
+      document.querySelectorAll('.pill-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.brand === brand);
+      });
+      state.page = 1;
+      renderCatalog();
+    }
+
+    document.getElementById('brandSelect').addEventListener('change', e => syncBrandUI(e.target.value));
+    document.querySelectorAll('.pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => syncBrandUI(btn.dataset.brand));
+    });
+
+    document.querySelectorAll('.swatch').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.swatch').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.color = btn.dataset.color;
+        state.page = 1;
+        renderCatalog();
+      });
+    });
+
+    document.querySelectorAll('.size-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const alreadyActive = btn.classList.contains('active');
+        document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+        if (alreadyActive) {
+          state.size = 'ALL';
+        } else {
+          btn.classList.add('active');
+          state.size = btn.dataset.size;
+        }
+        state.page = 1;
+        renderCatalog();
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      state.search = e.target.value;
+      state.page = 1;
+      renderCatalog();
+    });
+
+    document.getElementById('clearSearchBtn').addEventListener('click', () => {
+      document.getElementById('searchInput').value = '';
+      state.search = '';
+      state.page = 1;
+      renderCatalog();
+    });
+
+    document.getElementById('perPageSelect').addEventListener('change', e => {
+      state.perPage = Number(e.target.value);
+      state.page = 1;
+      renderCatalog();
+    });
+
+    document.getElementById('sortSelect').addEventListener('change', e => {
+      state.sort = e.target.value;
+      state.page = 1;
+      renderCatalog();
+    });
+
+    function resetAllFilters() {
+      state = { category: 'ALL', brand: 'ALL', color: 'ALL', size: 'ALL', search: '', sort: 'id-asc', page: 1, perPage: 24 };
+      document.getElementById('searchInput').value = '';
+      document.getElementById('brandSelect').value = 'ALL';
+      document.getElementById('sortSelect').value = 'id-asc';
+      document.getElementById('perPageSelect').value = '24';
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.toggle('active', b.dataset.category === 'ALL'));
+      document.querySelectorAll('.pill-btn').forEach(b => b.classList.toggle('active', b.dataset.brand === 'ALL'));
+      document.querySelectorAll('.swatch').forEach(b => b.classList.toggle('active', b.dataset.color === 'ALL'));
+      document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+      renderCatalog();
+    }
+
+    function selectCardSize(btn) {
+      const container = btn.parentElement;
+      container.querySelectorAll('.size-chip').forEach(c => c.classList.remove('selected'));
+      btn.classList.add('selected');
+    }
+
+    function addToCart(productId) {
+      const product = ALL_PRODUCTS.find(p => p.id === productId);
+      const sizeContainer = document.querySelector(`.product-sizes[data-product-id="${productId}"]`);
+      const selectedSize = sizeContainer
+        ? sizeContainer.querySelector('.size-chip.selected')?.textContent.trim()
+        : product.sizes[0];
+
+      const cartKey = `${productId}-${selectedSize}`;
+      const existing = cart.find(item => item.cartKey === cartKey);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          ...product,
+          cartKey,
+          selectedSize,
+          qty: 1
+        });
+      }
+      updateCartUI();
+    }
+
+    function removeFromCart(cartKey) {
+      cart = cart.filter(item => item.cartKey !== cartKey);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+      const totalPrice = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+      document.getElementById('cartCount').textContent = totalItems;
+      document.getElementById('drawerCartCount').textContent = totalItems;
+      document.getElementById('cartTotalAmount').textContent = formatCOP(totalPrice);
+
+      const container = document.getElementById('cartItemsContainer');
+      if (cart.length === 0) {
+        container.innerHTML = '<p class="empty-cart">Tu carrito está vacío.</p>';
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div>
+            <strong>${item.name}</strong>
+            <small>${item.brand} • Talla: <b>${item.selectedSize}</b> • Color: ${item.colorName} • Cant: ${item.qty}</small>
+            <div class="cart-item-price">${formatCOP(item.price * item.qty)}</div>
+          </div>
+          <button class="remove-item-btn" onclick="removeFromCart('${item.cartKey}')">🗑️</button>
+        </div>
+      `).join('');
+    }
+
+    function openCheckoutModal() {
+      if (cart.length === 0) {
+        alert('Tu carrito está vacío. Agrega al menos un producto.');
+        return;
+      }
+      document.getElementById('cartOverlay').classList.remove('open');
+      document.getElementById('checkoutOverlay').classList.add('open');
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById('checkoutOverlay').classList.remove('open');
+    }
+
+    function sendOrderToWhatsApp(event) {
+      event.preventDefault();
+
+      const name = document.getElementById('custName').value.trim();
+      const docId = document.getElementById('custDoc').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      const payment = document.getElementById('custPayment').value;
+
+      const totalPrice = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+
+      const itemsList = cart.map((item, idx) =>
+        `${idx + 1}. *${item.name}* (${item.sku})\n` +
+        `   - Marca: ${item.brand}\n` +
+        `   - Talla: ${item.selectedSize}\n` +
+        `   - Color: ${item.colorName}\n` +
+        `   - Cantidad: ${item.qty}\n` +
+        `   - Subtotal: ${formatCOP(item.price * item.qty)}`
+      ).join('\n\n');
+
+      const message =
+        `¡Hola! Me gustaría comprar los siguientes artículos en *Punto y Aparte*:\n\n` +
+        `${itemsList}\n\n` +
+        `*TOTAL A PAGAR: ${formatCOP(totalPrice)}*\n\n` +
+        `📋 *DATOS DEL CLIENTE Y ENVÍO:*\n` +
+        `• *Nombre:* ${name}\n` +
+        `• *Documento ID:* ${docId}\n` +
+        `• *Celular:* ${phone}\n` +
+        `• *Dirección:* ${address}\n` +
+        `• *Medio de pago:* ${payment}`;
+
+      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, '_blank');
+    }
+
+    document.getElementById('openCartBtn').addEventListener('click', () => {
+      document.getElementById('cartOverlay').classList.add('open');
+    });
+    document.getElementById('closeCartBtn').addEventListener('click', () => {
+      document.getElementById('cartOverlay').classList.remove('open');
+    });
+
+    // Inicializar
+    renderCatalog();
+    updateCartUI();
+  </script>
+</body>
+</html>
