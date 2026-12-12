@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Punto & Aparte</title>
+    <!-- Iconos de FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            padding-bottom: 60px;
+        }
+
+        /* 1. Barra Superior */
+        .top-bar {
+            background-color: #1c2723;
+            color: #008b8b;
+            text-align: center;
+            padding: 8px 10px;
+            font-size: 12px;
+            border-bottom: 1px solid #283a33;
+        }
+
+        /* 2. Barra de Beneficios */
+        .benefits-bar {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            background-color: #a2ff00;
+            color: #000000;
+            padding: 8px 20px;
+            font-size: 11px;
+        }
+
+        .benefits-bar span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .benefits-bar a {
+            color: #000000;
+            text-decoration: underline;
+            margin-left: 3px;
+            font-weight: bold;
+        }
+
+        /* 3. Encabezado Principal */
+        .main-header {
+            background-color: #111111;
+            border-bottom: 1px solid #222222;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 40px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* Logo */
+        .logo a {
+            font-size: 30px;
+            font-weight: 900;
+            font-style: italic;
+            color: #008b8b;
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        .logo a span {
+            color: #b8ff33;
+        }
+
+        /* Buscador */
+        .search-box {
+            display: flex;
+            flex: 1;
+            max-width: 500px;
+            margin: 0 30px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 14px;
+            background-color: #1a1a1a;
+            border: 1px solid #a2ff00;
+            border-right: none;
+            border-radius: 4px 0 0 4px;
+            outline: none;
+            font-size: 14px;
+            color: #ffffff;
+        }
+
+        .search-btn {
+            background-color: #a2ff00;
+            color: #000000;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-btn:hover {
+            background-color: #b8ff33;
+        }
+
+        /* Acciones de Usuario */
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .icon-btn, .account-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .icon-btn {
+            font-size: 18px;
+            padding: 5px;
+        }
+
+        .icon-btn:hover, .account-btn:hover {
+            color: #a2ff00;
+        }
+
+        .account-btn .arrow {
+            font-size: 10px;
+        }
+
+        .cart-btn {
+            background-color: #a2ff00;
+            color: #000000;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            text-decoration: none;
+            position: relative;
+        }
+
+        .cart-btn:hover {
+            background-color: #b8ff33;
+        }
+
+        .cart-badge {
+            background-color: #000000;
+            color: #a2ff00;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        /* 4. Menú de Navegación */
+        .main-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            max-width: 1300px;
+            margin: 0 auto;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .nav-left, .nav-right {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-left li a, .nav-right li a {
+            text-decoration: none;
+            color: #cccccc;
+            padding: 12px 14px;
+            display: block;
+            cursor: pointer;
+        }
+
+        .nav-left li a:hover, .nav-right li a:hover {
+            color: #a2ff00;
+        }
+
+        .btn-categories {
+            background-color: #1a1a1a;
+            border-radius: 4px 4px 0 0;
+        }
+
+        .btn-categories a {
+            color: #a2ff00 !important;
+            padding: 12px 16px !important;
+        }
+
+        .nav-right li a {
+            font-weight: normal;
+            font-size: 12px;
+        }
+
+        /* 5. Contenedor y Hero Banner */
+        .main-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .hero-banner {
+            background-color: #111111;
+            border: 1px solid #222222;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+        }
+
+        .banner-text .subtitle {
+            color: #a2ff00;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .banner-text .title {
+            color: #ffffff;
+            font-size: 42px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin: 5px 0;
+        }
+
+        .banner-text .description {
+            font-size: 18px;
+            font-weight: bold;
+            color: #dddddd;
+            margin: 10px 0 20px 0;
+        }
+
+        .btn-offer {
+            display: inline-block;
+            border: 2px solid #a2ff00;
+            color: #a2ff00;
+            padding: 10px 24px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-offer:hover {
+            background-color: #a2ff00;
+            color: #000000;
+        }
+
+        .banner-placeholder {
+            width: 250px;
+            height: 180px;
+            border: 2px dashed #333333;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #161616;
+            overflow: hidden;
+        }
+
+        .banner-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* 6. Grilla de Categorías */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .category-card {
+            background-color: #111111;
+            border: 1px solid #222222;
+            padding: 25px 10px;
+            border-radius: 8px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-3px);
+            border-color: #a2ff00;
+        }
+
+        .category-icon {
+            font-size: 32px;
+            color: #a2ff00;
+            margin-bottom: 12px;
+        }
+
+        .category-card span {
+            font-size: 13px;
+            font-weight: bold;
+            color: #008b8b;
+        }
+
+        /* 7. Sección de Productos por Categoría */
+        .section-title {
+            margin-top: 50px;
+            margin-bottom: 20px;
+            font-size: 22px;
+            color: #008b8b;
+            border-bottom: 1px solid #222222;
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .product-card {
+            background-color: #111111;
+            border: 1px solid #222222;
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: border-color 0.2s;
+        }
+
+        .product-card:hover {
+            border-color: #a2ff00;
+        }
+
+        /* Contenedor unificado para la imagen del producto */
+        .product-box {
+            width: 100%;
+            height: 220px;
+            border-radius: 6px;
+            overflow: hidden;
+            background-color: #161616;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        .product-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .product-desc {
+            font-size: 12px;
+            color: #aaaaaa;
+            margin-bottom: 15px;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            gap: 8px;
+        }
+
+        .product-price {
+            font-size: 16px;
+            font-weight: 900;
+            color: #a2ff00;
+        }
+
+        /* Checkbox Favoritos */
+        .fav-checkbox {
+            display: none;
+        }
+
+        .fav-label {
+            cursor: pointer;
+            font-size: 18px;
+            color: #555555;
+            transition: color 0.2s;
+        }
+
+        .fav-checkbox:checked + .fav-label {
+            color: #e74c3c;
+        }
+
+        .btn-add-cart {
+            background-color: #1a1a1a;
+            color: #a2ff00;
+            border: 1px solid #a2ff00;
+            padding: 8px 12px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-add-cart:hover {
+            background-color: #a2ff00;
+            color: #000000;
+        }
+
+        /* 8. Botón Flotante de WhatsApp */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #1c2723;
+            color: #a2ff00;
+            border: 2px solid #a2ff00;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            box-shadow: 0 4px 15px rgba(162, 255, 0, 0.3);
+            text-decoration: none;
+            z-index: 1000;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            background-color: #a2ff00;
+            color: #000000;
+        }
+
+        /* 9. Paneles y Modales */
+        #favoritos {
+            display: none;
+            background-color: #111111;
+            border: 1px solid #a2ff00;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-box {
+            background-color: #111111;
+            border: 1px solid #a2ff00;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 25px;
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #222222;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h3 {
+            color: #008b8b;
+            font-size: 20px;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: #cccccc;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .close-modal:hover {
+            color: #a2ff00;
+        }
+
+        /* Estilos del Carrito */
+        .cart-items-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #1a1a1a;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #222222;
+        }
+
+        .cart-item-info h4 {
+            font-size: 14px;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .cart-item-info span {
+            font-size: 13px;
+            color: #a2ff00;
+            font-weight: bold;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .qty-btn {
+            background-color: #222222;
+            color: #a2ff00;
+            border: 1px solid #333333;
+            width: 26px;
+            height: 26px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .qty-btn:hover {
+            background-color: #a2ff00;
+            color: #000000;
+        }
+
+        .remove-btn {
+            background: none;
+            border: none;
+            color: #e74c3c;
+            cursor: pointer;
+            margin-left: 6px;
+            font-size: 14px;
+        }
+
+        .cart-total-box {
+            border-top: 1px solid #333333;
+            padding-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .cart-total-box span:last-child {
+            color: #a2ff00;
+        }
+
+        /* Formularios (Cuenta y Checkout) */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            color: #cccccc;
+            margin-bottom: 6px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            background-color: #1a1a1a;
+            border: 1px solid #333333;
+            border-radius: 4px;
+            color: #ffffff;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: #a2ff00;
+        }
+
+        .btn-primary-full {
+            width: 100%;
+            background-color: #a2ff00;
+            color: #000000;
+            border: none;
+            padding: 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-primary-full:hover {
+            background-color: #b8ff33;
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 10px;
+            background-color: #1a1a1a;
+            border: 1px solid #333333;
+            color: #cccccc;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .auth-tab.active {
+            border-color: #a2ff00;
+            color: #a2ff00;
+        }
+
+        /* Notificación Toast */
+        .toast {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            background-color: #1c2723;
+            color: #a2ff00;
+            border: 1px solid #a2ff00;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
+            z-index: 3000;
+            display: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+        }
+
+        /* Mensaje sin resultados búsqueda */
+        #no-results-msg {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            background-color: #111111;
+            border: 1px solid #222222;
+            border-radius: 8px;
+            margin-top: 20px;
+            color: #cccccc;
+        }
+
+        .footer-link:hover {
+            color: #a2ff00 !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 1050px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .categories-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 20px;
+            }
+            .search-box {
+                width: 100%;
+                margin: 0;
+            }
+            .main-nav {
+                flex-direction: column;
+                padding: 0 10px;
+            }
+            .nav-left, .nav-right {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-banner {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barra superior de aviso -->
+    <div class="top-bar">
+        <strong>¡Novedades de la temporada disponibles!</strong> Descubre nuestras colecciones exclusivas.
+    </div>
+
+    <!-- Barra de beneficios -->
+    <div class="benefits-bar">
+        <span><strong>ENVÍO GRATIS</strong> en pedidos superiores a $150.000 COP <a href="#cat-anillos-oro">*Más info</a></span>
+        <span><strong>ENTREGA RÁPIDA</strong> de 24 a 48 horas</span>
+    </div>
+
+    <!-- Encabezado Principal -->
+    <header class="main-header">
+        <div class="header-content">
+            <!-- Logo -->
+            <div class="logo">
+                <a href="#">Punto & <span>Aparte</span></a>
+            </div>
+
+            <!-- Buscador funcional -->
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Buscar joyas, manillas, anillos, topos..." onkeyup="filtrarProductos()">
+                <button type="button" onclick="filtrarProductos()" class="search-btn" title="Buscar"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+
+            <!-- Acciones de Usuario -->
+            <div class="user-actions">
+                <a href="javascript:void(0)" onclick="toggleFavoritos()" class="icon-btn" title="Ver Mis Favoritos"><i class="fa-solid fa-heart"></i></a>
+                <a href="javascript:void(0)" onclick="abrirModalCuenta()" class="account-btn" id="header-account-btn"><i class="fa-regular fa-user"></i> <span id="user-display-name">Mi cuenta</span> <i class="fa-solid fa-chevron-down arrow"></i></a>
+                <button type="button" onclick="abrirModalCarrito()" class="cart-btn">
+                    <i class="fa-solid fa-cart-shopping"></i> Carrito <span class="cart-badge" id="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Navegación -->
+        <nav class="main-nav">
+            <ul class="nav-left">
+                <li class="btn-categories"><a href="#categorias">Todas las categorías <i class="fa-solid fa-chevron-down"></i></a></li>
+                <li class="nav-item"><a href="#cat-mas-vendidos">Novedades</a></li>
+                <li class="nav-item"><a href="#cat-anillos-oro">Colección Gold</a></li>
+                <li class="nav-item"><a href="#cat-manillas">Manillas</a></li>
+                <li class="nav-item"><a href="#cat-anillos-oro">Anillos</a></li>
+            </ul>
+            <ul class="nav-right">
+                <li class="nav-item"><a href="#cat-edicion-limitada"><i class="fa-solid fa-star"></i> P & A VIP</a></li>
+                <li class="nav-item"><a href="https://wa.me/573104487272?text=Hola,%20quiero%20cotizar%20un%20diseño%20personalizado" target="_blank"><i class="fa-solid fa-circle-info"></i> Personaliza tu diseño</a></li>
+                <li class="nav-item"><a href="#mi-tienda"><i class="fa-solid fa-location-dot"></i> Ubicaciones</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="main-container">
+
+        <!-- Panel de Favoritos -->
+        <div id="favoritos">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <h3 style="color: #008b8b;">Mis Favoritos</h3>
+                <button onclick="toggleFavoritos()" style="background:none; border:none; color:#008b8b; cursor:pointer; font-size:13px;">Cerrar panel ✕</button>
+            </div>
+            <div id="favoritos-list" style="font-size: 14px; color: #ccc;">
+                Haz clic en el ícono de corazón de los productos para marcarlos como favoritos.
+            </div>
+        </div>
+
+        <!-- Banner Principal -->
+        <section class="hero-banner">
+            <div class="banner-text">
+                <p class="subtitle">Eleva tu estilo único con</p>
+                <h1 class="title">SPECIAL DAYS</h1>
+                <p class="description">Hasta 20% de descuento en la segunda unidad*</p>
+                <a href="#cat-anillos-oro" class="btn-offer">Ver colección</a>
+            </div>
+            <div class="banner-placeholder">
+                <img src="data:image/jpeg;base64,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" alt="Banner Punto & Aparte">
+            </div>
+        </section>
+
+        <!-- Categorías -->
+        <section class="categories-grid" id="categorias">
+            <a href="#cat-anillos-oro" class="category-card">
+                <i class="fa-solid fa-ring category-icon"></i>
+                <span>Anillos de Oro</span>
+            </a>
+            <a href="#cat-manillas" class="category-card">
+                <i class="fa-solid fa-hands-holding-circle category-icon"></i>
+                <span>Manillas Tejidas</span>
+            </a>
+            <a href="#cat-aretes" class="category-card">
+                <i class="fa-solid fa-bahai category-icon"></i>
+                <span>Aretes y Topos</span>
+            </a> 
+            <a href="#cat-edicion-limitada" class="category-card">
+                <i class="fa-solid fa-crown category-icon"></i>
+                <span>Edición Limitada</span>
+            </a>
+            <a href="#cat-mas-vendidos" class="category-card">
+                <i class="fa-solid fa-fire category-icon"></i>
+                <span>Más Vendidos</span>
+            </a>
+        </section>
+
+        <!-- Mensaje cuando el buscador no encuentra coincidencias -->
+        <div id="no-results-msg">
+            <i class="fa-solid fa-magnifying-glass" style="font-size: 30px; color: #008b8b; margin-bottom: 10px;"></i>
+            <p>No se encontraron productos que coincidan con tu búsqueda.</p>
+            <button onclick="limpiarBusqueda()" class="btn-add-cart" style="margin-top: 15px;">Ver todos los productos</button>
+        </div>
+
+        <!-- PRODUCTOS -->
+
+        <!-- 1. Anillos de Oro (4 artículos) -->
+        <section class="category-section" id="sec-anillos">
+            <h2 class="section-title" id="cat-anillos-oro"><i class="fa-solid fa-ring"></i> Anillos de Oro</h2>
+            <div class="products-grid">
+                <div class="product-card" data-name="Anillo tejido 1 carril oro laminado">
+                    <div class="product-box">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLx0aV8f9q_ierUTU9YJcopGrn1fx-OSMthQVotFBo0g&s=10" alt="Anillo tejido 1 carril">
+                    </div>
+                    <div class="product-title">Anillo tejido 1 carril</div>
+                    <div class="product-desc">Balinería en oro laminado</div>
+                    <div class="product-footer">
+                        <span class="product-price">$ 75.000 COP</span>
+                        <input type="checkbox" id="fav-p1" class="fav-checkbox" onchange="actualizarFavoritos('Anillo tejido 1 carril', 75000, this.checked)">
+                        <label for="fav-p1" class="fav-label"><i class="fa-solid fa-heart"></i></label>
+                        <button type="button" onclick="agregarAlCarrito('Anillo tejido 1 carril', 75000)" class="btn-add-cart">Agregar</button>
+                    </div>
+                </div>
+                <div class="product-card" data-name="Anillo tejido con dije oro laminado">
+                    <div class="product-box">
+                        <img src="https://vibrantto.com/cdn/shop/files/anillos-tejidos-san-benito-at1005-65332543.png?v=1751142833" alt="Anillo tejido con dije">
+                    </div>
+                    <div class="product-title">Anillo tejido con dije</div>
+                    <div class="product-desc">Balinería en oro laminado</div>
+                    <div class="product-footer">
+                        <span class="product-price">$ 85.000 COP</span>
+                        <input type="checkbox" id="fav-p2" class="fav-checkbox" onchange="actualizarFavoritos('Anillo tejido con dije', 85000, this.checked)">
+                        <label for="fav-p2" class="fav-label"><i class="fa-solid fa-heart"></i></label>
+                        <button type="button" onclick="agregarAlCarrito('Anillo tejido con dije', 85000)" class="btn-add-cart">Agregar</button>
+                    </div>
+                </div>
+                <div class="product-card" data-name="Anillo doble carril tejido oro laminado">
+                    <div class="product-box">
+                        <img src="https://http2.mlstatic.com/D_Q_NP_2X_803552-MLA115042491394_082026-P.webp" alt="Anillo doble carril">
+                    </div>
+                    <div class="product-title">Anillo doble carril</div>
+                    <div class="product-desc">Tejido fino con balines en oro laminado</div>
+                    <div class="product-footer">
+                        <span class="product-price">$ 95.000 COP</span>
+                        <input type="checkbox" id="fav-p3" class="fav-checkbox" onchange="actualizarFavoritos('Anillo doble carril', 95000, this.checked)">
+                        <label for="fav-p3" class="fav-label"><i class="fa-solid fa-heart"></i></label>
+                        <button type="button" onclick="agregarAlCarrito('Anillo doble carril', 95000)" class="btn-add-cart">Agregar</button>
+                    </div>
+                </div>
+                <div class="product-card" data-name="Anillo 3 carriles tejido oro laminado">
+                    <div class="product-box">
+                        <img src="https://vibrantto.com/cdn/shop/files/anillo-tejido-luxury-triple-carril-at1010-73961450.png?v=1751142778" alt="Anillo 3 carriles">
+                    </div>
+                    <div class="product-title">Anillo 3 carriles</div>
+                    <div class="product-desc">Diseño exclusivo en oro laminado 18k</div>
+                    <div class="product-footer">
+                        <span class="product-price">$ 110.000 COP</span>
+                        <input type="checkbox" id="fav-p4" class="fav-checkbox" onchange="actualizarFavoritos('Anillo 3 carriles', 110000, this.checked)">
+                        <label for="fav-p4" class="fav-label"><i class="fa-solid fa-heart"></i></label>
+                        <button type="button" onclick="agregarAlCarrito('Anillo 3 carriles', 110000)" class="btn-add-cart">Agregar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Manillas Tejidas (4 artículos) -->
+        <section class="category-section" id="sec-manillas">
+            <h2 class="section-title" id="cat-manillas"><i class="fa-solid fa-hand-sparkles"></i> Manillas Tejidas</h2>
+            <div class="products-grid">
+                <div class="product-card" data-name="Manilla 1 carril tejida oro laminado">
+                    <div class="product-box">
+                        <img src="https://vibrantto.com/cdn/shop/files/combo_un_carril_diamantado_manilla.jpg?v=1757703153" alt="Manilla 1 carril">
+                    </div>
+                    <div class="product-title">Manilla 1 carril</div>
+                    <div class="product-desc">En oro laminado</div>
+                    <div class="product-footer">
+                        <span class="product-price">$ 125.000 COP</span>
+                        <input type="checkbox" id="fav-p5" class="fav-checkbox" onchange="actualizarFavoritos('Manilla 1 carril', 125000, this.checked)">
+                        <label for="fav-p5" class="fav-label"><i class="fa-solid fa-heart"></i></label>
+                        <button type="button" onclick="agregarAlCarrito('Manilla 1 carril', 125000)" class="btn-add-cart">Agregar</button>
+                    </div>
+                </div>
+                <div class="product-card" data-name="Manilla tejida con dije oro laminado">
+                    <div class="product-box">
+                        <img src="https://aurumroyale.com/wp-content/uploads/2025/10/manilla-san-benito-oro-laminado.webp" alt="Manilla tejida con dije">
+                    </div>
+                    <div class="product-title">Manilla tejida con dije</div>
+                    <div class="product-desc">En oro laminado dije y balines.</div>
+                    <div class="product-footer">
+                        <span class="product-price">$ 140.000 COP</span>
+                        <input type="checkbox" id="fav-p6" class="fav-checkbox" onchange="actualizarFavoritos('Manilla tejida con dije', 140000, this.checked)">
+                        <label for="fav-p6" class="fav-label"><i class="fa-solid fa-heart"></i></label>
+                        <button type="button" onclick="agregarAlCarrito('Manilla tejida con dije', 140000)" class="btn-add-cart">Agregar</button>
+                    </div>
+                </div>
+                <div class="product-card" data-name="Manilla tio rico tejida oro laminado">
+                    <div class="product-box">
+                        <img src="https://luxus18k.com/cdn/shop/files/IMG_3863.heic?v=1786203112" onerror="this.onerror=null;this.src='https://aurumroyale.com/wp-content/uploads/2025/10/manilla-san-benito-oro-laminado.webp';" alt="Manilla tio rico">
+                    </div>
+                    <div class="product-title">Manilla tio rico</div>
+                    <div class="product-desc">Tejido resistente con balines de oro laminado</div>
+                    <div class="product-footer">
+                        <span class="product-price">$ 135.000 COP</span>
+                        <input type="checkbox" id="fav-p7" class="fav-checkbox" onchange="actualizarFavoritos('Manilla tio rico', 135000, this.checked)">
+                        <label for="fav-p7" class="fav-label"><i class="fa-solid fa-heart"></i></label>
+                        <button type="button" onclick="agregarAlCarrito('Manilla tio rico', 135000)" class="btn-add-cart">Agregar</button>
+                    </div>
+                </div>
+                <div class="product-card" data-name="Manilla 3 carriles tejida oro laminado">
+                    <div class="product-box">
+                        <img src="https://http2.mlstatic.com/D_NQ_NP_909282-MCO114356683211_072026-O-pulsera-manilla-tejida-3-carriles-oro-laminado-18k-dubai-ns.webp" alt="Manilla 3 carriles">
+                    </div>
+                    <div class="product-title">Manilla 3 carriles</div>
+                    <div class="product-desc">Acabado de lujo en oro laminado</div>
+                    <div class="product-footer">
+                        <span class="product-price">$ 165.000 COP</span>
+                        <input type="checkbox" id="fav-p8" class="fav-checkbox" onchange="actualizarFavoritos('Manilla 3 carriles', 165000, this.checked)">
+                        <label for="fav-p8" class="fav-label"><i class="fa-solid fa-heart"></i></label>
+                        <button type="button" onclick="agregarAlCarrito('Manilla 3 carriles', 165000)" class="btn-add-cart">Agregar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Aretes y Topos (4 artículos) -->
+        <section class="category-section" id="sec-aretes">
+            <h2 class="section-title" id="cat-aretes"><i class="fa-solid fa-bahai"></i> Aretes y Topos</h2>
+            <div class="products-grid">
+                <div class="product-card" data-name="Topos rolex oro laminado">
+                    <div class="product-box">
+                        <img src="https://nexojoyeriarl.com/wp-content/uploads/2026/06/8a111741-15ec-4ecf-998a-37f052ac4d33.png" alt="Topos rolex">
+                    </div>
+                    <div class="product-title">Topos rolex</div>
+                    <div class="product-desc">Oro laminado.</div>
+                    <div class="product-footer">
+                        <span class="product-price">$ 70.000 COP</span>
+                        <input type="checkbox" id="fav-p9" class="fav-checkbox" onchange="actualizarFavoritos('Topos rolex', 70000, this.checked)">
+                        <label for="fav-p9" class="fav-label"><i class="fa-solid fa-heart"></i></label>
+                        <button type="button" onclick="agregarAlCarrito('Topos rolex', 70000)" class="btn-add-cart">Agregar</button>
+                    </div>
+                </div>
+                <div class="product-card" data-name="Topos esmeralda natural 3 mm par">
+                    <div class="product-box">
+                        <img src="https://shenoaorocolombia.com/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-28-at-2.08.16-PM-800x539.jpeg" alt="Topos esmeralda natural 3 mm">
+                    </div>
+                    <div class="product-title">Topos esmeralda natural 3 mm</div>
+                    <div class="product-desc">El par en esmeralda natural.</div>
+                    <div class="product-footer">
+                        <span class="product-price">$ 1.000.000 COP</span>
+                        <input type="checkbox" id="fav-p10" class="fav-checkbox" onchange="actualizarFavoritos('Topos esmeralda natural 3 mm', 1000000, this.checked)">
+                        <label for="fav-p10" class="fav-label"><i class="fa-solid fa-heart"></i></label>
+                        <button type="button" onclick="agregarAlCarrito('Topos esmeralda natural 3 mm', 1000000)" class="btn-add-cart">Agregar</button>
+                    </div>
+                </div>
+                <div class="product-card" data-name="Topos bolsa de dinero oro">
+                    <div class="product-box">
+                        <img src="https://trescrucesjoyeria.com/cdn/shop/files/A4253670-D51B-4759-B149-4CA2D11B57F0_2570x.jpg?v=1729893610" alt="Topos bolsa de dinero">
+                    </div>
+                    <div class="product-title">Topos bolsa de dinero</div>
+                    <div class="product-desc">Engaste fino diamantado</div>
+                    <div class="product-footer">
+                        <span class="product-price">$ 80.000 COP</span>
+                        <input type="checkbox" id="fav-p11" class="fav-checkbox" onchange="actualizarFavoritos('Topos bolsa de dinero', 80000, this.checked)">
+                        <label for="fav-p11" class="fav-label"><i class="fa-solid fa-heart"></i></label>
+                        <button type="button" onclick="agregarAlCarrito('Topos bolsa de dinero', 80000)" class="btn-add-cart">Agregar</button>
+                    </div>
+                </div>
+                <div class="product-card" data-name="Topos san benito oro">
+                    <div class="product-box">
+                        <img src="https://elitejoyeria.com.co/cdn/shop/files/988db4dc-36d2-4169-a429-bb9affacea98_79087f0b-5bc6-402d-b212-00bc37b2183a.jpg?v=1789589032" alt="Topos san benito">
+                    </div>
+                    <div class="product-title">Topos san benito</div>
+                    <div class="product-desc">Diseño clásico en oro</div>
+                    <div class="product-footer">
+                        <span class="product-price">$ 85.000 COP</span>
+                        <input type="checkbox" id="fav-p12" class="fav-checkbox" onchange="actualizarFavoritos('Topos san benito', 85000, this.checked)">
+                        <label for="fav-p12" class="fav-label"><i class="fa-solid fa-heart"></i></label>
+                        <button type="button" onclick="agregarAlCarrito('Topos san benito', 85000)" class="btn-add-cart">Agregar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Edición Limitada (4 artículos) -->
+        <section class="category-section" id="sec-edicion">
+            <h2 class="section-title" id="cat-edicion-limitada"><i class="fa-solid fa-crown"></i> Edición Limitada</h2>
+            <div class="products-grid">
+                <div class="product-card" data-name="Manilla con esmeraldas esmeralda colombiana">
+                    <div class="product-box">
+                        <img src="https://joyeriaensueno.com/wp-content/uploads/2024/06/0668068b-7127-4506-9d04-075e5b357462-scaled.jpg" alt="Manilla con esmeraldas">
+                    </div>
+                    <div class="product-title">Manilla con esmeraldas</div>
+                    <div class="product-desc">Esmeraldas exclusivas edición limitada</div>
+                    <div class="product-footer">
+                        <span class="product-price">$ 2.500.000 COP</span>
+                        <input type="checkbox" id="fav-p13" class="fav-checkbox" onchange="actualizarFavoritos('Manilla con esmeraldas', 2500000, this.checked)">
+                        <label for="fav-p13" class="fav-label"><i class="fa-solid fa-heart"></i></label>
+                        <button type="button" onclick="agregarAlCarrito('Manilla con esmeraldas', 2500000)" class="btn-add-cart">Agregar</button>
+                    </div>
+                </div>
+                <div class="product-card" data-name="Manilla plata 925 tejida san benito">
+                    <div class="product-box">
+                        <img src="https://http2.mlstatic.com/D_NQ_NP_986885-MCO97044830297_112025-O.webp" alt="Manilla plata 925">
+                    </div>
+                    <div class="product-title">Manilla plata 925</div>
+                    <div class="product-desc">Plata italiana 925 ajustable.</div>
+                    <div class="product-footer">
+                        <span class="product-price">$ 180.000 COP</span>
+                        <input type="checkbox" id="fav-p14" class="fav-checkbox" onchange="actualizarFavoritos('Manilla plata 925', 180000, this.checked)">
+                        <label for="fav-p14" class="fav-label"><i class="fa-solid fa-heart"></i></label>
+                        <button type="button" onclick="agregarAlCarrito('Manilla plata 925', 180000)" class="btn-add-cart">Agregar</button>
+                    </div>
+                </div>
+                <div class="product-card" data-name="Combo 1 carril diamantado anillo manilla">
+                    <div class="product-box">
+                        <img src="https://vibrantto.com/cdn/shop/files/combo-1-carril-diamantado-anillo-manilla-cma1003-26233430.png?v=1757688350" alt="Combo 1 carril">
+                    </div>
+                    <div class="product-title">Combo 1 carril</div>
+                    <div class="product-desc">Pieza exclusiva con acabado diamantado</div>
+                    <div class="product-footer">
+                        <span class="product-price">$ 320.000 COP</span>
+                        <input type="checkbox" id="fav-p15" class="fav-checkbox" onchange="actualizarFavoritos('Combo 1 carril', 320000, this.checked)">
+                        <label for="fav-p15" class="fav-label"><i class="fa-solid fa-heart"></i></label>
+                        <button type="button" onclick="agregarAlCarrito('Combo 1 carril', 320000)" class="btn-add-cart">Agregar</button>
+                    </div>
+                </div>
+                <div class="product-card" data-name="Anillo esmeralda natural tejido donita oro">
+                    <div class="product-box">
+                        <img src="https://joyeriaensueno.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-11-at-00.26.44-scaled.jpeg" alt="Anillo Esmeralda Natural">
+                    </div>
+                    <div class="product-title">Anillo Esmeralda Natural</div>
+                    <div class="product-desc">Tejido con esmeralda y balines de oro</div>
+                    <div class="product-footer">
+                        <span class="product-price">$ 4.890.000 COP</span>
+                        <input type="checkbox" id="fav-p16" class="fav-checkbox" onchange="actualizarFavoritos('Anillo Esmeralda Natural', 4890000, this.checked)">
+                        <label for="fav-p16" class="fav-label"><i class="fa-solid fa-heart"></i></label>
+                        <button type="button" onclick="agregarAlCarrito('Anillo Esmeralda Natural', 4890000)" class="btn-add-cart">Agregar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Más Vendidos (4 artículos) -->
+        <section class="category-section" id="sec-mas-vendidos">
+            <h2 class="section-title" id="cat-mas-vendidos"><i class="fa-solid fa-fire"></i> Más Vendidos</h2>
+            <div class="products-grid">
+                <div class="product-card" data-name="Manilla 1 carril tejida oro laminado mas vendido">
+                    <div class="product-box">
+                        <img src="https://vibrantto.com/cdn/shop/files/combo_un_carril_diamantado_manilla.jpg?v=1757703153" alt="Manilla 1 carril">
+                    </div>
+                    <div class="product-title">Manilla 1 carril</div>
+                    <div class="product-desc">Oro laminado</div>
+                    <div class="product-footer">
+                        <span class="product-price">$ 125.000 COP</span>
+                        <input type="checkbox" id="fav-p21" class="fav-checkbox" onchange="actualizarFavoritos('Manilla 1 carril', 125000, this.checked)">
+                        <label for="fav-p21" class="fav-label"><i class="fa-solid fa-heart"></i></label>
+                        <button type="button" onclick="agregarAlCarrito('Manilla 1 carril', 125000)" class="btn-add-cart">Agregar</button>
+                    </div>
+                </div>
+                <div class="product-card" data-name="Topos rolex oro laminado mas vendido">
+                    <div class="product-box">
+                        <img src="https://nexojoyeriarl.com/wp-content/uploads/2026/06/8a111741-15ec-4ecf-998a-37f052ac4d33.png" alt="Topos rolex">
+                    </div>
+                    <div class="product-title">Topos rolex</div>
+                    <div class="product-desc">Oro laminado.</div>
+                    <div class="product-footer">
+                        <span class="product-price">$ 70.000 COP</span>
+                        <input type="checkbox" id="fav-p22" class="fav-checkbox" onchange="actualizarFavoritos('Topos rolex', 70000, this.checked)">
+                        <label for="fav-p22" class="fav-label"><i class="fa-solid fa-heart"></i></label>
+                        <button type="button" onclick="agregarAlCarrito('Topos rolex', 70000)" class="btn-add-cart">Agregar</button>
+                    </div>
+                </div>
+                <div class="product-card" data-name="Anillo tejido con dije estrella">
+                    <div class="product-box">
+                        <img src="https://vibrantto.com/cdn/shop/files/anillos-tejidos-san-benito-at1005-65332543.png?v=1751142833" alt="Anillo tejido con dije">
+                    </div>
+                    <div class="product-title">Anillo tejido con dije</div>
+                    <div class="product-desc">Favorito de la temporada en oro laminado</div>
+                    <div class="product-footer">
+                        <span class="product-price">$ 85.000 COP</span>
+                        <input type="checkbox" id="fav-p23" class="fav-checkbox" onchange="actualizarFavoritos('Anillo tejido con dije', 85000, this.checked)">
+                        <label for="fav-p23" class="fav-label"><i class="fa-solid fa-heart"></i></label>
+                        <button type="button" onclick="agregarAlCarrito('Anillo tejido con dije', 85000)" class="btn-add-cart">Agregar</button>
+                    </div>
+                </div>
+                <div class="product-card" data-name="Manilla tejida con dije especial">
+                    <div class="product-box">
+                        <img src="https://aurumroyale.com/wp-content/uploads/2025/10/manilla-san-benito-oro-laminado.webp" alt="Manilla tejida con dije">
+                    </div>
+                    <div class="product-title">Manilla tejida con dije</div>
+                    <div class="product-desc">Balinería italiana y dije en oro laminado</div>
+                    <div class="product-footer">
+                        <span class="product-price">$ 140.000 COP</span>
+                        <input type="checkbox" id="fav-p24" class="fav-checkbox" onchange="actualizarFavoritos('Manilla tejida con dije', 140000, this.checked)">
+                        <label for="fav-p24" class="fav-label"><i class="fa-solid fa-heart"></i></label>
+                        <button type="button" onclick="agregarAlCarrito('Manilla tejida con dije', 140000)" class="btn-add-cart">Agregar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL CARRITO DE COMPRAS -->
+    <div id="modal-carrito" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-cart-shopping"></i> Tu Carrito de Compras</h3>
+                <button class="close-modal" onclick="cerrarModalCarrito()">✕</button>
+            </div>
+            <div id="cart-items-container" class="cart-items-list">
+                <!-- Se llena dinámicamente con JS -->
+            </div>
+            <div class="cart-total-box">
+                <span>Total a pagar:</span>
+                <span id="cart-total-price">$ 0 COP</span>
+            </div>
+            <button type="button" id="btn-continuar-compra" onclick="abrirModalCheckout()" class="btn-primary-full">Continuar con la compra</button>
+        </div>
+    </div>
+
+    <!-- MODAL FORMULARIO DE COMPRA (CHECKOUT) -->
+    <div id="modal-checkout" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-bag-shopping"></i> Finalizar Compra</h3>
+                <button class="close-modal" onclick="cerrarModalCheckout()">✕</button>
+            </div>
+            <form id="checkout-form" onsubmit="procesarCompra(event)">
+                <div class="form-group">
+                    <label>Nombre completo *</label>
+                    <input type="text" id="chk-nombre" required placeholder="Ej: Juan Pérez">
+                </div>
+                <div class="form-group">
+                    <label>Número de identificación (Cédula / NIT) *</label>
+                    <input type="text" id="chk-identificacion" required placeholder="Ej: 1020304050">
+                </div>
+                <div class="form-group">
+                    <label>Número de teléfono *</label>
+                    <input type="tel" id="chk-telefono" required placeholder="Ej: 3104487272">
+                </div>
+                <div class="form-group">
+                    <label>Dirección de entrega completa *</label>
+                    <input type="text" id="chk-direccion" required placeholder="Ciudad, Barrio, Calle/Carrera y Apartamento">
+                </div>
+                <div class="form-group">
+                    <label>Medio de pago *</label>
+                    <select id="chk-pago" required>
+                        <option value="">Selecciona un medio de pago</option>
+                        <option value="Nequi">Nequi</option>
+                        <option value="Daviplata">Daviplata</option>
+                        <option value="Transferencia Bancolombia">Transferencia Bancolombia</option>
+                        <option value="Tarjeta Crédito / Débito (PSE)">Tarjeta Crédito / Débito (PSE)</option>
+                        <option value="Pago Contra Entrega">Pago Contra Entrega</option>
+                    </select>
+                </div>
+                <div class="cart-total-box">
+                    <span>Total Pedido:</span>
+                    <span id="checkout-total-display">$ 0 COP</span>
+                </div>
+                <button type="submit" class="btn-primary-full">Confirmar Pedido y Enviar por WhatsApp</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL MI CUENTA (REGISTRO E INICIO DE SESIÓN) -->
+    <div id="modal-cuenta" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3><i class="fa-regular fa-user"></i> Mi Cuenta Punto & Aparte</h3>
+                <button class="close-modal" onclick="cerrarModalCuenta()">✕</button>
+            </div>
+
+            <!-- Vista cuando el usuario ya inició sesión -->
+            <div id="logged-in-view" style="display: none; text-align: center; padding: 15px 0;">
+                <i class="fa-solid fa-circle-check" style="font-size: 40px; color: #a2ff00; margin-bottom: 10px;"></i>
+                <h4 id="logged-user-info" style="margin-bottom: 8px; color: #ffffff;"></h4>
+                <p style="font-size: 13px; color: #aaaaaa; margin-bottom: 20px;">Has iniciado sesión correctamente en Punto & Aparte.</p>
+                <button type="button" onclick="cerrarSesion()" class="btn-primary-full" style="background-color: #1a1a1a; color: #e74c3c; border: 1px solid #e74c3c;">Cerrar Sesión</button>
+            </div>
+
+            <!-- Vista de Formularios Login / Registro -->
+            <div id="auth-forms-view">
+                <div class="auth-tabs">
+                    <button type="button" class="auth-tab active" id="tab-login" onclick="cambiarTabCuenta('login')">Iniciar Sesión</button>
+                    <button type="button" class="auth-tab" id="tab-register" onclick="cambiarTabCuenta('register')">Crear Cuenta</button>
+                </div>
+
+                <!-- Formulario Iniciar Sesión -->
+                <form id="form-login" onsubmit="iniciarSesion(event)">
+                    <div class="form-group">
+                        <label>Correo electrónico o número de teléfono *</label>
+                        <input type="text" id="login-contact" required placeholder="Ingresa tu correo o celular">
+                    </div>
+                    <div class="form-group">
+                        <label>Contraseña *</label>
+                        <input type="password" id="login-pass" required placeholder="Ingresa tu contraseña">
+                    </div>
+                    <button type="submit" class="btn-primary-full">Ingresar</button>
+                </form>
+
+                <!-- Formulario Crear Cuenta -->
+                <form id="form-register" style="display: none;" onsubmit="registrarCuenta(event)">
+                    <div class="form-group">
+                        <label>Nombre completo *</label>
+                        <input type="text" id="reg-name" required placeholder="Tu nombre">
+                    </div>
+                    <div class="form-group">
+                        <label>Correo electrónico o número de teléfono *</label>
+                        <input type="text" id="reg-contact" required placeholder="Ej: correo@ejemplo.com o 3101234567">
+                    </div>
+                    <div class="form-group">
+                        <label>Crea una contraseña *</label>
+                        <input type="password" id="reg-pass" required placeholder="Mínimo 4 caracteres">
+                    </div>
+                    <button type="submit" class="btn-primary-full">Registrarme</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notificación Flotante -->
+    <div id="toast-notification" class="toast"></div>
+
+    <!-- Botón Flotante de WhatsApp -->
+    <a href="https://wa.me/573104487272?text=Hola!%20Vengo%20desde%20la%20tienda%20online%20Punto%20%26%20Aparte%20y%20tengo%20una%20consulta." target="_blank" class="whatsapp-btn" title="Contactar por WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Pie de página (Footer) -->
+    <footer id="mi-tienda" class="main-footer" style="background-color: #111; color: #fff; padding: 40px 20px 20px; margin-top: 50px;">
+        <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px;">
+            
+            <!-- Columna 1: Info Marca -->
+            <div>
+                <h3 style="color: #008b8b; margin-bottom: 15px;">Punto & <span style="color: #b8ff33;">Aparte</span></h3>
+                <p style="font-size: 14px; color: #ccc; line-height: 1.6;">Diseños exclusivos de joyería, manillas artesanales y accesorios para resaltar tu estilo único.</p>
+            </div>
+
+            <!-- Columna 2: Enlaces Rápidos -->
+            <div>
+                <h4 style="color: #008b8b; margin-bottom: 15px;">Navegación</h4>
+                <ul style="list-style: none; padding: 0; font-size: 14px; line-height: 2;">
+                    <li><a href="#categorias" class="footer-link" style="color: #ccc; text-decoration: none;">Categorías</a></li>
+                    <li><a href="#cat-mas-vendidos" class="footer-link" style="color: #ccc; text-decoration: none;">Más Vendidos</a></li>
+                    <li><a href="#cat-edicion-limitada" class="footer-link" style="color: #ccc; text-decoration: none;">Edición Limitada</a></li>
+                    <li><a href="https://wa.me/573104487272" target="_blank" class="footer-link" style="color: #ccc; text-decoration: none;">Personalizados</a></li>
+                </ul>
+            </div>
+
+            <!-- Columna 3: Contacto -->
+            <div>
+                <h4 style="color: #008b8b; margin-bottom: 15px;">Atención al Cliente</h4>
+                <p style="font-size: 14px; color: #ccc; margin-bottom: 8px;">
+                    <a href="https://wa.me/573104487272?text=Hola,%20necesito%20atenci%C3%B3n%20al%20cliente" target="_blank" class="footer-link" style="color: #ccc; text-decoration: none;">
+                        <i class="fa-solid fa-phone" style="color: #008b8b; margin-right: 8px;"></i> +57 310 448 7272
+                    </a>
+                </p>
+                <p style="font-size: 14px; color: #ccc;"><i class="fa-solid fa-location-dot" style="color: #008b8b; margin-right: 8px;"></i> Colombia Bogotá D.C</p>
+            </div>
+
+            <!-- Columna 4: Redes Sociales -->
+            <div>
+                <h4 style="color: #008b8b; margin-bottom: 15px;">Síguenos</h4>
+                <div style="display: flex; gap: 15px; font-size: 20px;">
+                    <a href="https://www.instagram.com/punto_y_aparte06" target="_blank" class="footer-link" style="color: #ccc;" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@p_yaparte01" target="_blank" class="footer-link" style="color: #ccc;" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="https://wa.me/573104487272" target="_blank" class="footer-link" style="color: #ccc;" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <div style="border-top: 1px solid #333; margin-top: 30px; padding-top: 20px; text-align: center; font-size: 12px; color: #777;">
+            <p>&copy; 2026 Punto & Aparte.</p>
+        </div>
+    </footer>
+
+    <!-- Lógica JavaScript Completa -->
+    <script>
+        // --- VARIABLES GLOBALES ---
+        let carrito = [];
+        let favoritos = [];
+        let usuarioActual = JSON.parse(localStorage.getItem('pa_usuario_activo')) || null;
+
+        // Formateador de moneda COP
+        function formatearMoneda(valor) {
+            return '$ ' + valor.toLocaleString('es-CO') + ' COP';
+        }
+
+        // Notificación rápida
+        function mostrarNotificacion(mensaje) {
+            const toast = document.getElementById('toast-notification');
+            toast.textContent = mensaje;
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        // --- 1. CARRITO DE COMPRAS ---
+        function agregarAlCarrito(nombre, precio) {
+            const existente = carrito.find(item => item.nombre === nombre);
+            if (existente) {
+                existente.cantidad += 1;
+            } else {
+                carrito.push({ nombre, precio, cantidad: 1 });
+            }
+            actualizarContadorCarrito();
+            mostrarNotificacion(`✓ "${nombre}" agregado al carrito`);
+        }
+
+        function actualizarContadorCarrito() {
+            const totalItems = carrito.reduce((acc, item) => acc + item.cantidad, 0);
+            document.getElementById('cart-count').textContent = totalItems;
+        }
+
+        function cambiarCantidad(index, delta) {
+            carrito[index].cantidad += delta;
+            if (carrito[index].cantidad <= 0) {
+                carrito.splice(index, 1);
+            }
+            actualizarContadorCarrito();
+            renderizarCarrito();
+        }
+
+        function eliminarDelCarrito(index) {
+            carrito.splice(index, 1);
+            actualizarContadorCarrito();
+            renderizarCarrito();
+        }
+
+        function calcularTotalCarrito() {
+            return carrito.reduce((acc, item) => acc + (item.precio * item.cantidad), 0);
+        }
+
+        function renderizarCarrito() {
+            const contenedor = document.getElementById('cart-items-container');
+            const totalEl = document.getElementById('cart-total-price');
+            const btnContinuar = document.getElementById('btn-continuar-compra');
+
+            if (carrito.length === 0) {
+                contenedor.innerHTML = '<p style="text-align:center; color:#aaaaaa; padding:20px 0;">Tu carrito está vacío.</p>';
+                totalEl.textContent = '$ 0 COP';
+                btnContinuar.style.display = 'none';
+                return;
+            }
+
+            btnContinuar.style.display = 'block';
+            contenedor.innerHTML = '';
+
+            carrito.forEach((item, index) => {
+                const subtotal = item.precio * item.cantidad;
+                contenedor.innerHTML += `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <h4>${item.nombre}</h4>
+                            <span>${formatearMoneda(subtotal)} (${formatearMoneda(item.precio)} c/u)</span>
+                        </div>
+                        <div class="cart-item-controls">
+                            <button type="button" class="qty-btn" onclick="cambiarCantidad(${index}, -1)">-</button>
+                            <span style="font-size:14px; font-weight:bold; min-width:20px; text-align:center;">${item.cantidad}</span>
+                            <button type="button" class="qty-btn" onclick="cambiarCantidad(${index}, 1)">+</button>
+                            <button type="button" class="remove-btn" onclick="eliminarDelCarrito(${index})" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            totalEl.textContent = formatearMoneda(calcularTotalCarrito());
+        }
+
+        function abrirModalCarrito() {
+            renderizarCarrito();
+            document.getElementById('modal-carrito').style.display = 'flex';
+        }
+
+        function cerrarModalCarrito() {
+            document.getElementById('modal-carrito').style.display = 'none';
+        }
+
+        // --- 2. CHECKOUT / FORMULARIO DE COMPRA ---
+        function abrirModalCheckout() {
+            cerrarModalCarrito();
+            document.getElementById('checkout-total-display').textContent = formatearMoneda(calcularTotalCarrito());
+            if (usuarioActual) {
+                document.getElementById('chk-nombre').value = usuarioActual.nombre || '';
+                if (/^\d+$/.test(usuarioActual.contacto)) {
+                    document.getElementById('chk-telefono').value = usuarioActual.contacto;
+                }
+            }
+            document.getElementById('modal-checkout').style.display = 'flex';
+        }
+
+        function cerrarModalCheckout() {
+            document.getElementById('modal-checkout').style.display = 'none';
+        }
+
+        function procesarCompra(e) {
+            e.preventDefault();
+            const nombre = document.getElementById('chk-nombre').value.trim();
+            const id = document.getElementById('chk-identificacion').value.trim();
+            const telefono = document.getElementById('chk-telefono').value.trim();
+            const direccion = document.getElementById('chk-direccion').value.trim();
+            const pago = document.getElementById('chk-pago').value;
+            const total = formatearMoneda(calcularTotalCarrito());
+
+            const detalleProductos = carrito
+                .map(i => `• ${i.cantidad}x ${i.nombre} - ${formatearMoneda(i.precio * i.cantidad)}`)
+                .join('\n');
+
+            const mensajeTexto = 
+`¡Hola Punto & Aparte! Quiero confirmar mi pedido:
+
+*DATOS DEL CLIENTE:*
+• *Nombre completo:* ${nombre}
+• *Número de identificación:* ${id}
+• *Teléfono:* ${telefono}
+• *Dirección de entrega:* ${direccion}
+• *Medio de pago:* ${pago}
+
+*RESUMEN DEL PEDIDO:*
+${detalleProductos}
+
+*TOTAL A PAGAR:* ${total}`;
+
+            const urlWhatsApp = `https://wa.me/573104487272?text=${encodeURIComponent(mensajeTexto)}`;
+
+            // Vaciar carrito y cerrar modal
+            carrito = [];
+            actualizarContadorCarrito();
+            cerrarModalCheckout();
+            document.getElementById('checkout-form').reset();
+
+            // Redirigir directamente al chat de WhatsApp con todos los datos
+            window.location.href = urlWhatsApp;
+        }
+
+        // --- 3. BUSCADOR EN TIEMPO REAL ---
+        function filtrarProductos() {
+            const texto = document.getElementById('search-input').value.toLowerCase().trim();
+            const secciones = document.querySelectorAll('.category-section');
+            let totalVisibles = 0;
+
+            secciones.forEach(seccion => {
+                const tarjetas = seccion.querySelectorAll('.product-card');
+                let visiblesEnSeccion = 0;
+
+                tarjetas.forEach(card => {
+                    const nombre = card.getAttribute('data-name').toLowerCase();
+                    const titulo = card.querySelector('.product-title').textContent.toLowerCase();
+                    const desc = card.querySelector('.product-desc').textContent.toLowerCase();
+
+                    if (nombre.includes(texto) || titulo.includes(texto) || desc.includes(texto)) {
+                        card.style.display = 'flex';
+                        visiblesEnSeccion++;
+                        totalVisibles++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                seccion.style.display = visiblesEnSeccion > 0 ? 'block' : 'none';
+            });
+
+            document.getElementById('no-results-msg').style.display = totalVisibles === 0 ? 'block' : 'none';
+        }
+
+        function limpiarBusqueda() {
+            document.getElementById('search-input').value = '';
+            filtrarProductos();
+        }
+
+        // --- 4. FAVORITOS ---
+        function toggleFavoritos() {
+            const panel = document.getElementById('favoritos');
+            panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function actualizarFavoritos(nombre, precio, marcado) {
+            if (marcado) {
+                if (!favoritos.some(f => f.nombre === nombre)) {
+                    favoritos.push({ nombre, precio });
+                }
+                mostrarNotificacion(`♥ "${nombre}" añadido a favoritos`);
+            } else {
+                favoritos = favoritos.filter(f => f.nombre !== nombre);
+            }
+            renderizarFavoritos();
+        }
+
+        function renderizarFavoritos() {
+            const lista = document.getElementById('favoritos-list');
+            if (favoritos.length === 0) {
+                lista.innerHTML = 'Haz clic en el ícono de corazón de los productos para marcarlos como favoritos.';
+                return;
+            }
+            lista.innerHTML = favoritos.map(f => `
+                <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid #222;">
+                    <span><i class="fa-solid fa-heart" style="color:#e74c3c; margin-right:8px;"></i>${f.nombre} - <strong style="color:#a2ff00;">${formatearMoneda(f.precio)}</strong></span>
+                    <button type="button" onclick="agregarAlCarrito('${f.nombre}', ${f.precio})" class="btn-add-cart">Agregar al carrito</button>
+                </div>
+            `).join('');
+        }
+
+        // --- 5. MI CUENTA (REGISTRO E INICIO DE SESIÓN) ---
+        function actualizarHeaderUsuario() {
+            const display = document.getElementById('user-display-name');
+            if (usuarioActual) {
+                display.textContent = usuarioActual.nombre.split(' ')[0];
+            } else {
+                display.textContent = 'Mi cuenta';
+            }
+        }
+
+        function abrirModalCuenta() {
+            const loggedView = document.getElementById('logged-in-view');
+            const authView = document.getElementById('auth-forms-view');
+
+            if (usuarioActual) {
+                loggedView.style.display = 'block';
+                authView.style.display = 'none';
+                document.getElementById('logged-user-info').textContent = `Hola, ${usuarioActual.nombre} (${usuarioActual.contacto})`;
+            } else {
+                loggedView.style.display = 'none';
+                authView.style.display = 'block';
+            }
+            document.getElementById('modal-cuenta').style.display = 'flex';
+        }
+
+        function cerrarModalCuenta() {
+            document.getElementById('modal-cuenta').style.display = 'none';
+        }
+
+        function cambiarTabCuenta(tab) {
+            const formLogin = document.getElementById('form-login');
+            const formRegister = document.getElementById('form-register');
+            const tabLogin = document.getElementById('tab-login');
+            const tabRegister = document.getElementById('tab-register');
+
+            if (tab === 'login') {
+                formLogin.style.display = 'block';
+                formRegister.style.display = 'none';
+                tabLogin.classList.add('active');
+                tabRegister.classList.remove('active');
+            } else {
+                formLogin.style.display = 'none';
+                formRegister.style.display = 'block';
+                tabLogin.classList.remove('active');
+                tabRegister.classList.add('active');
+            }
+        }
+
+        function registrarCuenta(e) {
+            e.preventDefault();
+            const nombre = document.getElementById('reg-name').value.trim();
+            const contacto = document.getElementById('reg-contact').value.trim();
+            const pass = document.getElementById('reg-pass').value;
+
+            let usuarios = JSON.parse(localStorage.getItem('pa_usuarios')) || [];
+            if (usuarios.some(u => u.contacto === contacto)) {
+                alert('Ya existe una cuenta registrada con ese correo o número de teléfono.');
+                return;
+            }
+
+            const nuevoUsuario = { nombre, contacto, pass };
+            usuarios.push(nuevoUsuario);
+            localStorage.setItem('pa_usuarios', JSON.stringify(usuarios));
+
+            usuarioActual = nuevoUsuario;
+            localStorage.setItem('pa_usuario_activo', JSON.stringify(usuarioActual));
+            actualizarHeaderUsuario();
+            cerrarModalCuenta();
+            document.getElementById('form-register').reset();
+            mostrarNotificacion(`✓ Bienvenido/a, ${nombre}. Cuenta creada con éxito.`);
+        }
+
+        function iniciarSesion(e) {
+            e.preventDefault();
+            const contacto = document.getElementById('login-contact').value.trim();
+            const pass = document.getElementById('login-pass').value;
+
+            let usuarios = JSON.parse(localStorage.getItem('pa_usuarios')) || [];
+            const encontrado = usuarios.find(u => u.contacto === contacto && u.pass === pass);
+
+            if (!encontrado) {
+                alert('Correo/teléfono o contraseña incorrectos. Si aún no tienes cuenta, selecciona "Crear Cuenta".');
+                return;
+            }
+
+            usuarioActual = encontrado;
+            localStorage.setItem('pa_usuario_activo', JSON.stringify(usuarioActual));
+            actualizarHeaderUsuario();
+            cerrarModalCuenta();
+            document.getElementById('form-login').reset();
+            mostrarNotificacion(`✓ Sesión iniciada como ${encontrado.nombre}`);
+        }
+
+        function cerrarSesion() {
+            usuarioActual = null;
+            localStorage.removeItem('pa_usuario_activo');
+            actualizarHeaderUsuario();
+            cerrarModalCuenta();
+            mostrarNotificacion('Has cerrado sesión.');
+        }
+
+        // Cerrar modales al hacer clic fuera de la caja
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal-overlay')) {
+                event.target.style.display = 'none';
+            }
+        }
+
+        // Inicializar estado de usuario al cargar
+        actualizarHeaderUsuario();
+    </script>
+</body>
+</html>
